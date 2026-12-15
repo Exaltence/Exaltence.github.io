@@ -12,7 +12,9 @@
     ],
     "sharedGlobals": [
       "{workspaceRoot}/package-lock.json",
-      { "env": "NX_WORKSPACE_ROOT_PATH" }
+      {
+        "env": "NX_WORKSPACE_ROOT_PATH"
+      }
     ]
   },
   "targetDefaults": {
@@ -24,15 +26,6 @@
     "@nx/angular:unit-test": {
       "cache": true,
       "inputs": ["default", "^production"]
-    },
-    "@nx/eslint:lint": {
-      "cache": true,
-      "inputs": [
-        "default",
-        "^default",
-        "{workspaceRoot}/eslint.config.mjs",
-        "{workspaceRoot}/tools/eslint-rules/**/*"
-      ]
     },
     "stylelint": {
       "cache": true,
@@ -56,6 +49,26 @@
       "options": {
         "targetName": "lint"
       }
+    },
+    {
+      "plugin": "@nx/eslint/plugin",
+      "options": {
+        "cwd": "workspaceRoot",
+        "targetName": "lint"
+      },
+      "include": [
+        "apps/portfolio/**/*",
+        "libs/portfolio/data/**/*",
+        "libs/portfolio/feature/about/**/*",
+        "libs/portfolio/feature/profile-panel/**/*",
+        "libs/portfolio/feature/projects/**/*",
+        "libs/portfolio/ui/**/*",
+        "libs/portfolio/util/**/*",
+        "libs/shared/data/**/*",
+        "libs/shared/ui/**/*",
+        "libs/shared/util/**/*",
+        "libs/test/portfolio-e2e/**/*"
+      ]
     }
   ],
   "generators": {
@@ -85,5 +98,8 @@
       }
     }
   },
-  "analytics": false
+  "analytics": false,
+  "affected": {
+    "legacy": true
+  }
 }

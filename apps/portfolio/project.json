@@ -9,6 +9,7 @@
     "build": {
       "executor": "@angular/build:application",
       "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/portfolio",
         "browser": "apps/portfolio/src/main.ts",
@@ -63,12 +64,15 @@
           "outputHashing": "all",
           "baseHref": "/"
         }
-      },
-      "defaultConfiguration": "production"
+      }
     },
     "serve": {
       "continuous": true,
       "executor": "@angular/build:dev-server",
+      "defaultConfiguration": "development",
+      "readyWhen": {
+        "signal": true
+      },
       "options": {
         "port": 4200,
         "host": "::"
@@ -80,8 +84,7 @@
         "development": {
           "buildTarget": "portfolio:build:development"
         }
-      },
-      "defaultConfiguration": "development"
+      }
     },
     "serve-static": {
       "continuous": true,
@@ -91,7 +94,11 @@
         "port": 4200,
         "staticFilePath": "dist/apps/portfolio/browser",
         "spa": true
-      }
+      },
+      "readyWhen": {
+        "signal": true
+      },
+      "dependsOn": ["build"]
     },
     "test": {
       "executor": "@nx/angular:unit-test",
@@ -99,9 +106,6 @@
         "buildTarget": "portfolio:build:development",
         "tsConfig": "apps/portfolio/tsconfig.spec.json"
       }
-    },
-    "lint": {
-      "executor": "@nx/eslint:lint"
     },
     "stylelint": {},
     "icon-sprite": {

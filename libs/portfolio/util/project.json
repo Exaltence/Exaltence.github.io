@@ -12,9 +12,6 @@
         "buildTarget": "portfolio:build:development",
         "tsConfig": "libs/portfolio/util/tsconfig.spec.json"
       }
-    },
-    "lint": {
-      "executor": "@nx/eslint:lint"
     }
   }
 }

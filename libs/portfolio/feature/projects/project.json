@@ -13,9 +13,6 @@
         "tsConfig": "libs/portfolio/feature/projects/tsconfig.spec.json"
       }
     },
-    "lint": {
-      "executor": "@nx/eslint:lint"
-    },
     "stylelint": {}
   }
 }
